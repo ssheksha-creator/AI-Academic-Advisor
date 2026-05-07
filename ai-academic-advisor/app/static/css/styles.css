@@ -1,0 +1,287 @@
+/* ============================= */
+/* GLOBAL */
+/* ============================= */
+
+body{
+font-family:'Segoe UI',Tahoma,sans-serif;
+background:#f5f7fb;
+color:#333;
+}
+
+h2,h4{
+font-weight:600;
+}
+
+
+/* ============================= */
+/* NAVBAR */
+/* ============================= */
+
+.navbar{
+background:linear-gradient(90deg,#2563eb,#4f46e5);
+padding:14px 20px;
+box-shadow:0 4px 12px rgba(0,0,0,0.1);
+}
+
+.navbar-brand{
+font-weight:700;
+font-size:20px;
+color:white !important;
+}
+
+.navbar .nav-link{
+color:white !important;
+}
+
+.btn-outline-light{
+border-radius:8px;
+padding:4px 10px;
+}
+
+
+/* ============================= */
+/* SEMESTER CARDS */
+/* ============================= */
+
+.semester-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+gap:14px;
+margin-bottom:25px;
+}
+
+.semester-card{
+background:white;
+padding:14px;
+border-radius:12px;
+text-decoration:none;
+color:#333;
+border:1px solid #e5e7eb;
+transition:0.25s;
+}
+
+.semester-card:hover{
+transform:translateY(-4px);
+box-shadow:0 8px 18px rgba(0,0,0,0.08);
+}
+
+.sem-title{
+font-weight:600;
+margin-bottom:6px;
+}
+
+.sem-score{
+font-size:14px;
+}
+
+.sem-cgpa{
+font-size:12px;
+color:#6b7280;
+}
+
+
+/* ACTIVE SEMESTER */
+
+.active-sem{
+background:#2563eb;
+color:white;
+border:none;
+}
+
+.active-sem .sem-cgpa{
+color:#dbeafe;
+}
+
+
+/* PERFORMANCE COLORS */
+
+.good{
+color:#16a34a;
+font-weight:600;
+}
+
+.avg{
+color:#ca8a04;
+font-weight:600;
+}
+
+.bad{
+color:#dc2626;
+font-weight:600;
+}
+
+
+/* ============================= */
+/* STATS CARDS */
+/* ============================= */
+
+.stat-card{
+background:white;
+padding:20px;
+border-radius:12px;
+box-shadow:0 4px 12px rgba(0,0,0,0.05);
+text-align:center;
+}
+
+.stat-card h5{
+color:#6b7280;
+margin-bottom:10px;
+}
+
+.stat-card h2{
+font-weight:700;
+}
+
+
+/* ============================= */
+/* TABLE */
+/* ============================= */
+
+.table{
+background:white;
+border-radius:10px;
+overflow:hidden;
+box-shadow:0 4px 10px rgba(0,0,0,0.05);
+}
+
+.table thead{
+background:#f1f5f9;
+font-weight:600;
+}
+
+.table td,.table th{
+padding:12px;
+}
+
+
+/* ============================= */
+/* CHART */
+/* ============================= */
+
+.chart-container{
+background:white;
+padding:20px;
+border-radius:12px;
+margin-bottom:25px;
+box-shadow:0 4px 10px rgba(0,0,0,0.05);
+}
+
+#sgpaChart{
+height:300px !important;
+}
+
+
+/* ============================= */
+/* AI ANALYSIS */
+/* ============================= */
+
+.ai-analysis{
+background:#f9fafb;
+padding:20px;
+border-radius:12px;
+border:1px solid #e5e7eb;
+}
+
+.analysis-good{
+background:#d1fae5;
+padding:12px;
+border-radius:8px;
+margin-bottom:10px;
+}
+
+.analysis-bad{
+background:#fee2e2;
+padding:12px;
+border-radius:8px;
+margin-bottom:10px;
+}
+
+.analysis-suggestion{
+background:#fef3c7;
+padding:12px;
+border-radius:8px;
+}
+
+.ai-analysis ul{
+margin-top:10px;
+padding-left:20px;
+}
+
+.ai-analysis li{
+margin-bottom:6px;
+}
+
+
+/* ============================= */
+/* LOGIN PAGE */
+/* ============================= */
+
+.login-page{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+
+background:linear-gradient(
+270deg,
+#2563eb,
+#4f46e5,
+#9333ea,
+#2563eb
+);
+
+background-size:600% 600%;
+
+animation:gradientMove 12s ease infinite;
+}
+
+
+/* Gradient Animation */
+
+@keyframes gradientMove{
+
+0%{
+background-position:0% 50%;
+}
+
+50%{
+background-position:100% 50%;
+}
+
+100%{
+background-position:0% 50%;
+}
+
+}
+
+
+/* GLASS LOGIN CARD */
+
+.login-card{
+
+width:360px;
+
+background:rgba(255,255,255,0.15);
+
+backdrop-filter:blur(12px);
+
+-webkit-backdrop-filter:blur(12px);
+
+border-radius:16px;
+
+padding:30px;
+
+color:white;
+
+box-shadow:0 10px 25px rgba(0,0,0,0.25);
+
+}
+
+.login-card input{
+border-radius:8px;
+}
+
+.login-card button{
+border-radius:8px;
+font-weight:600;
+}

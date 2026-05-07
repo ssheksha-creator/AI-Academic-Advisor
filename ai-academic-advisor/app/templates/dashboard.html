@@ -1,0 +1,258 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="mb-4">Academic Summary</h2>
+
+
+<!-- SEMESTER CARDS -->
+
+<div class="semester-grid">
+
+{% for sem in semesters %}
+
+<a href="{{ url_for('dashboard.semester_detail', sem_no=sem.no) }}"
+class="semester-card {% if selected_sem == sem.no %}active-sem{% endif %}">
+
+<div class="sem-title">Semester {{ sem.no }}</div>
+
+<div class="sem-score
+{% if sem.sgpa >= 8 %}
+good
+{% elif sem.sgpa >= 6 %}
+avg
+{% else %}
+bad
+{% endif %}
+">
+
+SGPA {{ sem.sgpa }}
+
+</div>
+
+<div class="sem-cgpa">
+CGPA {{ sem.cgpa }}
+</div>
+
+</a>
+
+{% endfor %}
+
+</div>
+
+
+
+<!-- SGPA TREND CHART -->
+
+<div class="chart-container">
+
+<h4>📈 SGPA Trend</h4>
+
+<canvas id="sgpaChart"></canvas>
+
+</div>
+
+
+
+{% if selected_sem %}
+
+
+<!-- STATS CARDS -->
+
+<div class="row g-3 mb-4">
+
+<div class="col-md-4">
+<div class="stat-card">
+
+<h5>📊 SGPA</h5>
+
+<h2>{{ sgpa }}</h2>
+
+</div>
+</div>
+
+
+<div class="col-md-4">
+<div class="stat-card">
+
+<h5>📈 CGPA</h5>
+
+<h2>{{ cgpa }}</h2>
+
+</div>
+</div>
+
+
+<div class="col-md-4">
+<div class="stat-card">
+
+<h5>📅 Attendance</h5>
+
+<h2>{{ overall_attendance }}%</h2>
+
+</div>
+</div>
+
+</div>
+
+
+
+<!-- SUBJECT TABLE -->
+
+<h4 class="mt-4">Subject Details</h4>
+
+<table class="table">
+
+<thead>
+
+<tr>
+<th>Course Code</th>
+<th>Course Name</th>
+<th>Credits</th>
+<th>Internal</th>
+<th>External</th>
+<th>Grade</th>
+<th>Attendance</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for sub in subjects %}
+
+<tr>
+
+<td>{{ sub.course_code }}</td>
+
+<td>{{ sub.course_name }}</td>
+
+<td>{{ sub.credits }}</td>
+
+<td>{{ sub.internal_marks }}</td>
+
+<td>{{ sub.external_marks }}</td>
+
+<td>{{ sub.grade }}</td>
+
+<td>
+
+{% if sub.course_code in attendance_by_course %}
+
+{{ attendance_by_course[sub.course_code].attendance_percent }}%
+
+{% else %}
+
+N/A
+
+{% endif %}
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+
+
+<!-- AI ANALYSIS -->
+
+<div class="ai-analysis mt-4">
+
+<h4 class="mb-3">🤖 AI Academic Analysis</h4>
+
+
+<div class="analysis-good">
+
+<strong>Best Course:</strong>
+
+{% if ai_analysis.best_course %}
+
+{{ ai_analysis.best_course.subject.course_name }}
+(Grade Point {{ ai_analysis.best_course.grade_point }})
+
+{% else %}
+
+N/A
+
+{% endif %}
+
+</div>
+
+
+<div class="analysis-bad">
+
+<strong>Needs Improvement:</strong>
+
+{% if ai_analysis.weak_course %}
+
+{{ ai_analysis.weak_course.subject.course_name }}
+
+{% else %}
+
+None
+
+{% endif %}
+
+</div>
+
+
+<div class="analysis-suggestion">
+
+<strong>Suggestions:</strong>
+
+<ul>
+
+{% for tip in ai_analysis.suggestions %}
+
+<li>{{ tip }}</li>
+
+{% endfor %}
+
+</ul>
+
+</div>
+
+</div>
+
+{% endif %}
+
+
+
+<!-- CHART JS -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+const sgpaData = JSON.parse('{{ semesters | map(attribute="sgpa") | list | tojson | safe }}');
+const labels = JSON.parse('{{ semesters | map(attribute="no") | list | tojson | safe }}');
+
+const ctx = document.getElementById("sgpaChart");
+
+new Chart(ctx, {
+    type: "line",
+    data: {
+        labels: labels.map(s => "Sem " + s),
+        datasets: [{
+            label: "SGPA",
+            data: sgpaData,
+            borderWidth: 3,
+            tension: 0.3
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: { display: false }
+        }
+    }
+});
+
+</script>
+
+{% endblock %}
